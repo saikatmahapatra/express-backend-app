@@ -1,0 +1,42 @@
+{
+  "name": "express-backend-app",
+  "version": "1.0.0",
+  "description": "Express.js backend service app",
+  "keywords": [
+    "Express",
+    "backend"
+  ],
+  "homepage": "https://github.com/saikatmahapatra/express-backend-app#readme",
+  "bugs": {
+    "url": "https://github.com/saikatmahapatra/express-backend-app/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saikatmahapatra/express-backend-app.git"
+  },
+  "license": "ISC",
+  "author": "Saikat Mahapatra",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon --watch src --watch .env index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "mysql2": "^3.26.1",
+    "winston": "^3.19.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
