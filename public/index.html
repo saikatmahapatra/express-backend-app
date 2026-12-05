@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Backend Control Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-dot" id="server-dot"></span>
+      <h1>Enterprise API Portal</h1>
+    </div>
+    <div class="env-info">
+      <span id="env-badge" class="pill">Checking...</span>
+      <button id="btn-refresh-health" class="btn btn-secondary">Refresh Status</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- System Status Cards -->
+    <section class="grid-3">
+      <div class="card">
+        <h3>Service Status</h3>
+        <p class="metric" id="health-status">—</p>
+        <small id="health-timestamp">Last checked: —</small>
+      </div>
+
+      <div class="card">
+        <h3>API Version</h3>
+        <p class="metric">v1</p>
+        <small>Base Path: <code>/api/v1</code></small>
+      </div>
+
+      <div class="card">
+        <h3>Database Target</h3>
+        <p class="metric">crm_db</p>
+        <small>MySQL Connection Pool</small>
+      </div>
+    </section>
+
+    <!-- Quick Endpoint Runner -->
+    <section class="card mt-20">
+      <div class="section-header">
+        <h2>Quick REST Endpoint Tester</h2>
+        <span class="subtitle">Test live endpoints directly from the backend portal</span>
+      </div>
+
+      <div class="tester-bar">
+        <select id="req-method">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PATCH">PATCH</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+        <input
+          type="text"
+          id="req-url"
+          value="/api/v1/ping"
+          placeholder="/api/v1/..."
+        />
+        <button id="btn-send-request" class="btn btn-primary">Send Request</button>
+      </div>
+
+      <div class="quick-links">
+        <span>Presets:</span>
+        <button class="chip" data-method="GET" data-url="/health">/health</button>
+        <button class="chip" data-method="GET" data-url="/api/v1/ping">/api/v1/ping</button>
+        <button class="chip" data-method="GET" data-url="/api/v1/users">/api/v1/users</button>
+      </div>
+
+      <div id="body-editor-wrapper" class="mt-15 hidden">
+        <label for="req-body">JSON Request Body</label>
+        <textarea id="req-body" rows="5" placeholder='{ "user_name": "test@example.com" }'></textarea>
+      </div>
+
+      <div class="response-box mt-15">
+        <div class="response-meta">
+          <span>Response Output</span>
+          <span id="res-status" class="status-tag">Ready</span>
+        </div>
+        <pre id="res-output">{ "message": "Click 'Send Request' to test an endpoint" }</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
