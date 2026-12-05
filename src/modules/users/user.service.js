@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt');
 const userRepository = require('./user.repository');
 const ApiError = require('../../utils/ApiError');
+const USER_MESSAGES = require('./user.messages');
 
 const SALT_ROUNDS = 12;
 
@@ -8,7 +9,7 @@ class UserService {
   async createUser(payload) {
     const existingEmail = await userRepository.findByEmail(payload.user_email);
     if (existingEmail) {
-      throw new ApiError(409, `User with email '${payload.user_email}' already exists`);
+      throw new ApiError(409, USER_MESSAGES.USER_EMAIL_EXISTS);
     }
 
     if (payload.user_uid) {

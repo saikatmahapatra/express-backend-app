@@ -1,7 +1,12 @@
 class ApiError extends Error {
-  constructor(statusCode, message, errors = [], stack = '') {
+  constructor(statusCode, msgObj, errors = [], stack = '') {
+    const isObj = typeof msgObj === 'object' && msgObj !== null;
+    const message = isObj ? msgObj.message : msgObj;
+    const code = isObj ? msgObj.code : 'INTERNAL_ERROR';
+
     super(message);
     this.statusCode = statusCode;
+    this.code = code;
     this.success = false;
     this.errors = errors;
 
